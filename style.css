@@ -1,0 +1,1177 @@
+/* ==========================================================================
+   BIBLIO-SEARCH // ELEGANT ACADEMIC LIBRARY THEME
+   ========================================================================== */
+
+/* --- Warm Library Theme Variables (Mahogany & Brass) --- */
+:root {
+    --bg-darker: hsl(28, 24%, 6%);       /* Rich dark walnut/leather */
+    --bg-dark: hsl(28, 18%, 10%);        /* Warm mahogany wood panels */
+    --bg-card: hsla(28, 18%, 14%, 0.85);  /* Elegant glassmorphic mahogany */
+    --bg-card-hover: hsla(28, 18%, 18%, 0.95);
+    --bg-card-nested: hsla(28, 30%, 5%, 0.55); /* Deep shadow cavities */
+    
+    --border-color: hsla(38, 20%, 30%, 0.45);   /* Antique brass/bronze */
+    --border-hover: hsla(45, 60%, 55%, 0.6);    /* Polished gold */
+    
+    /* Elegant Library Gold Accent */
+    --gold-color: hsl(45, 60%, 55%);
+    --gold-dim: hsla(45, 60%, 55%, 0.12);
+    --gold-glow: hsla(45, 60%, 55%, 0.35);
+    
+    /* Classic Leather Binding Spine Colors */
+    --spine-scifi: hsl(285, 60%, 25%);     /* Deep Imperial Purple */
+    --spine-classics: hsl(355, 60%, 22%);   /* Rich Burgundy Wine */
+    --spine-tech: hsl(205, 70%, 20%);       /* Deep Prussian Blue */
+    --spine-biography: hsl(140, 50%, 20%);  /* Dark Forest Green */
+    
+    /* Typography & Text */
+    --text-primary: hsl(38, 20%, 90%);       /* Warm soft cream */
+    --text-secondary: hsl(35, 14%, 72%);     /* Aged paper gray */
+    --text-muted: hsl(30, 8%, 52%);          /* Antique shadow gray */
+    
+    /* Parchment Sheet Paper Theme */
+    --parchment-bg: hsl(42, 38%, 88%);       /* Warm cream parchment paper */
+    --parchment-text: hsl(28, 35%, 12%);     /* Dark sepia ink */
+    --parchment-border: hsl(38, 20%, 75%);
+    
+    /* Fonts */
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-reading: 'Lora', Georgia, serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.15s ease-out;
+}
+
+/* --- Global Resets & Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-darker);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Warm Library Study Lamp Glow (Replaces Cyber Glows) */
+.library-lamp-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, hsla(45, 60%, 55%, 0.08) 0%, transparent 70%);
+    top: -150px;
+    left: 15%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Custom Scrollbars - Styled like dark wood track and brass thumb */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-color);
+}
+
+/* --- Classic Typography Utilities --- */
+.mono { font-family: var(--font-mono); }
+.neon-text-cyan { color: var(--gold-color); text-shadow: 0 0 10px var(--gold-glow); }
+.text-cyan { color: var(--gold-color); }
+.text-purple { color: hsl(285, 80%, 70%); }
+.text-success { color: hsl(135, 70%, 55%); }
+.text-amber { color: var(--gold-color); }
+.text-danger { color: hsl(0, 70%, 60%); }
+.text-muted { color: var(--text-muted); }
+
+.glow-green { text-shadow: 0 0 8px hsla(135, 70%, 55%, 0.35); }
+.glow-cyan { text-shadow: 0 0 8px var(--gold-glow); }
+
+.flex-align {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Mahogany Panels Card */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.glass-card-nested {
+    background: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+    border-color: var(--border-hover);
+}
+
+/* --- Layout wrapper structure --- */
+.dashboard-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 100vh;
+}
+
+/* --- Main Header --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--bg-card-nested), hsla(45, 60%, 55%, 0.1));
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--gold-color);
+}
+
+.logo-area h1 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+.logo-area .subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.header-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.h-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 2px solid var(--border-color);
+    padding-left: 14px;
+}
+
+.h-stat-item .label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.h-stat-item .stat-icon {
+    width: 12px;
+    height: 12px;
+    color: var(--gold-color);
+}
+
+.h-stat-item .value {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--gold-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold-color);
+    display: inline-block;
+    animation: blink-anim 1.5s infinite ease-in-out;
+}
+
+/* Two Panel layout: left 400px, right takes rest */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.panel-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--gold-color);
+}
+
+.panel-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--gold-color);
+}
+
+/* --- Left Panel: Book Catalog Search --- */
+.search-input-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+#kiosk-search-input {
+    width: 100%;
+    background-color: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 14px 12px 38px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+#kiosk-search-input:focus {
+    border-color: var(--gold-color);
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.search-box-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--gold-color);
+    pointer-events: none;
+}
+
+/* Genre Filters */
+.category-filters-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.filter-btn {
+    background: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--gold-color);
+}
+
+.filter-btn.active {
+    background: var(--gold-dim);
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+    box-shadow: 0 0 6px var(--gold-glow);
+}
+
+/* Dynamic Catalog list wrapper */
+.catalog-list-wrapper h3 {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.catalog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Dynamic book catalog item row card */
+.catalog-item {
+    background: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.catalog-item:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+    transform: translateX(4px);
+}
+
+.catalog-item.selected {
+    border-color: var(--gold-color);
+    background: linear-gradient(90deg, var(--gold-dim) 0%, transparent 100%);
+    box-shadow: inset 3px 0 0 var(--gold-color);
+}
+
+/* Miniature Leather Spine bar representation inside catalog rows */
+.spine-bar {
+    width: 6px;
+    height: 48px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    position: relative;
+    /* Ribbon/embossed ridges detailing typical of antique books */
+    box-shadow: inset 1px 0 0 rgba(255,255,255,0.2), 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.spine-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, 
+        transparent 20%, var(--gold-color) 20%, var(--gold-color) 22%,
+        transparent 22%, transparent 48%, var(--gold-color) 48%, var(--gold-color) 50%,
+        transparent 50%, transparent 78%, var(--gold-color) 78%, var(--gold-color) 80%,
+        transparent 80%);
+    opacity: 0.55;
+    border-radius: 3px;
+}
+
+.spine-bar.scifi { background: linear-gradient(to bottom, var(--spine-scifi), #050208); }
+.spine-bar.classics { background: linear-gradient(to bottom, var(--spine-classics), #080203); }
+.spine-bar.technology { background: linear-gradient(to bottom, var(--spine-tech), #010308); }
+.spine-bar.biography { background: linear-gradient(to bottom, var(--spine-biography), #010802); }
+
+.catalog-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.catalog-item-title {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.catalog-item-author {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.catalog-item-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.star-rating {
+    font-size: 0.72rem;
+    color: var(--gold-color);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: bold;
+}
+
+.genre-tag {
+    font-family: var(--font-serif);
+    font-size: 0.6rem;
+    font-weight: bold;
+    font-style: italic;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.genre-tag.scifi { background: hsla(285, 100%, 55%, 0.12); color: hsl(285, 80%, 70%); border: 1px solid hsla(285, 100%, 55%, 0.2); }
+.genre-tag.classics { background: var(--gold-dim); color: var(--gold-color); border: 1px solid var(--border-color); }
+.genre-tag.technology { background: hsla(180, 100%, 48%, 0.12); color: var(--neon-cyan); border: 1px solid hsla(180, 100%, 48%, 0.2); }
+.genre-tag.biography { background: hsla(135, 100%, 48%, 0.1); color: var(--neon-green); border: 1px solid hsla(135, 100%, 48%, 0.18); }
+
+/* --- Wooden Bookshelf Saved Favorites Section --- */
+.bookshelf-favorites-section {
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+    padding-top: 14px;
+}
+
+.bookshelf-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.bookshelf-header h3 {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-color);
+}
+
+.bookshelf-header i {
+    color: var(--gold-color);
+}
+
+/* Wooden shelf styled container */
+.favorites-list {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 10px 18px;
+    background: linear-gradient(to bottom, transparent 80%, hsl(25, 40%, 15%) 80%, hsl(25, 45%, 9%) 90%, transparent 95%);
+    border-bottom: 2px solid hsl(25, 30%, 5%);
+    min-height: 95px;
+    border-radius: 4px;
+    box-shadow: inset 0 -4px 10px rgba(0,0,0,0.6);
+}
+
+.empty-bookshelf-msg {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    font-style: italic;
+}
+
+/* Stacks representing book favorites standing upright on wooden shelf */
+.favorites-item {
+    width: 65px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.15);
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.favorites-item:hover {
+    transform: translateY(-8px) rotate(-3deg);
+    z-index: 100;
+}
+
+/* Backdrops matching leather-bound spine colors */
+.favorites-item:nth-child(4n+1) { background: linear-gradient(135deg, var(--spine-scifi) 0%, #0c0414 100%); }
+.favorites-item:nth-child(4n+2) { background: linear-gradient(135deg, var(--spine-classics) 0%, #140407 100%); }
+.favorites-item:nth-child(4n+3) { background: linear-gradient(135deg, var(--spine-tech) 0%, #040914 100%); }
+.favorites-item:nth-child(4n+4) { background: linear-gradient(135deg, var(--spine-biography) 0%, #041407 100%); }
+
+/* Spine rib bars on favorite books */
+.favorites-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, 
+        transparent 15%, rgba(255,255,255,0.06) 15%, rgba(255,255,255,0.06) 17%,
+        transparent 17%, transparent 45%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.06) 47%,
+        transparent 47%, transparent 75%, rgba(255,255,255,0.06) 75%, rgba(255,255,255,0.06) 77%,
+        transparent 77%);
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+.fav-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: var(--font-serif);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    max-height: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.remove-fav-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    color: var(--text-muted);
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 5;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    opacity: 0; /* Only visible on hover */
+}
+
+.favorites-item:hover .remove-fav-btn {
+    opacity: 1;
+}
+
+.remove-fav-btn:hover {
+    color: var(--neon-red);
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.remove-fav-btn i {
+    width: 10px;
+    height: 10px;
+}
+
+/* --- Right Panel: E-Reader and Access Viewport --- */
+.no-selection-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--text-secondary);
+    gap: 14px;
+}
+
+.no-selection-msg h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--gold-color);
+}
+
+.no-selection-msg p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+.large-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--gold-color);
+    opacity: 0.4;
+    animation: floating-anim 3s infinite ease-in-out;
+}
+
+/* Book Details Card Header */
+.book-card-header {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .book-card-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* Sophisticated Leather-bound Book Cover Mockup */
+.book-cover-mock {
+    width: 110px;
+    height: 160px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), inset 2px 2px 0 rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    background-size: cover;
+}
+
+/* Embossed spine ridges styling */
+.book-cover-mock::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow: 1px 0 0 rgba(255,255,255,0.08);
+}
+
+/* Thin hot-stamped gold border frames on covers */
+.book-cover-mock::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid var(--gold-color);
+    opacity: 0.45;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.book-cover-mock.scifi { background: linear-gradient(135deg, var(--spine-scifi) 0%, #0d0414 100%); }
+.book-cover-mock.classics { background: linear-gradient(135deg, var(--spine-classics) 0%, #140407 100%); }
+.book-cover-mock.technology { background: linear-gradient(135deg, var(--spine-tech) 0%, #040914 100%); }
+.book-cover-mock.biography { background: linear-gradient(135deg, var(--spine-biography) 0%, #041407 100%); }
+
+.book-cover-mock span {
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    color: #fff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    z-index: 1;
+}
+
+.book-main-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.title-subject-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.title-subject-line h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.details-author {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* Metadata values table */
+.details-meta-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--border-color);
+    padding-right: 16px;
+}
+
+.meta-cell:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.meta-cell .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.meta-cell .value {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.details-synopsis {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+/* Bookmark button */
+.bookmark-btn {
+    align-self: flex-start;
+    background: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition-fast);
+}
+
+.bookmark-btn:hover {
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+    box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.bookmark-btn.active {
+    background: var(--gold-dim);
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.bookmark-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+/* --- Digital Open Book E-Reader Sheet --- */
+.ereader-group {
+    margin-bottom: 20px;
+}
+
+.ereader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.ereader-header h3 {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--gold-color);
+}
+
+.ereader-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--gold-color);
+}
+
+/* Chapter Select wrapper */
+.chapter-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+#chapter-selector {
+    background-color: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    outline: none;
+    cursor: pointer;
+}
+
+#chapter-selector:focus {
+    border-color: var(--gold-color);
+}
+
+/* Open Book Parchment paper page styled sheet reader */
+.reader-pane {
+    background-color: var(--parchment-bg);
+    border: 1px solid var(--parchment-border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    height: 240px;
+    overflow-y: auto;
+    font-family: var(--font-reading);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--parchment-text);
+    text-align: justify;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 3px 0 10px rgba(0,0,0,0.08), inset -3px 0 10px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+/* Soft paper texture crease down the center to represent a real open book spine */
+.reader-pane::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0.1), rgba(0,0,0,0.05));
+    pointer-events: none;
+}
+
+.reader-pane p {
+    margin-bottom: 14px;
+    text-indent: 1.5em; /* Classic indenting */
+}
+
+.reader-pane b {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: hsl(28, 40%, 10%);
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+    text-indent: 0;
+}
+
+/* Beautiful drop-cap on first letter of first paragraph */
+.reader-pane p:nth-of-type(2)::first-letter {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    float: left;
+    line-height: 0.9;
+    margin-right: 6px;
+    color: hsl(25, 60%, 25%);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+/* --- Community Reviews Feed --- */
+.reviews-group h3 {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--gold-color);
+    margin-bottom: 10px;
+}
+
+/* Write review row */
+.write-review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.review-inputs-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rating-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.star-rating-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.star-pick {
+    font-size: 1rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.star-pick:hover,
+.star-pick.hovered,
+.star-pick.active {
+    color: var(--gold-color);
+    text-shadow: 0 0 5px var(--gold-glow);
+}
+
+.review-text-row {
+    display: flex;
+    gap: 8px;
+}
+
+#review-comment-input {
+    flex-grow: 1;
+    background-color: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+#review-comment-input:focus {
+    border-color: var(--gold-color);
+}
+
+.action-btn {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition-fast);
+}
+
+.action-btn i {
+    width: 14px;
+    height: 14px;
+}
+
+.action-btn.btn-secondary {
+    background: var(--bg-card-nested);
+    color: var(--text-secondary);
+}
+
+.action-btn.btn-secondary:hover {
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+    background: var(--gold-dim);
+}
+
+/* User comments scrolling list */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.empty-reviews-msg {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 10px 0;
+    font-style: italic;
+}
+
+.review-item {
+    background: var(--bg-card-nested);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.review-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+}
+
+.review-user {
+    font-family: var(--font-serif);
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+.review-stars {
+    color: var(--gold-color);
+    letter-spacing: 1px;
+}
+
+.review-comment {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+/* --- Kiosk Action Log Console (Soft warm sepia details) --- */
+.ai-console {
+    background: hsl(28, 25%, 4%);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    overflow: hidden;
+    margin-top: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.console-title {
+    background: hsla(28, 20%, 8%, 0.8);
+    border-bottom: 1px solid var(--border-color);
+    padding: 6px 12px;
+    font-size: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+.blink-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold-color);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--gold-color);
+    animation: blink-anim 0.8s infinite alternate;
+}
+
+.console-body {
+    padding: 10px;
+    height: 80px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.log-line {
+    font-size: 0.65rem;
+    line-height: 1.3;
+    word-break: break-all;
+    border-left: 2px solid transparent;
+    padding-left: 6px;
+}
+
+.log-line.text-cyan { border-left-color: var(--gold-color); }
+.log-line.text-success { border-left-color: hsl(135, 70%, 55%); }
+.log-line.text-amber { border-left-color: var(--gold-color); }
+.log-line.text-danger { border-left-color: hsl(0, 70%, 60%); }
+
+/* --- Footer --- */
+.main-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 14px 0 0;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* --- Animations Keyframes --- */
+@keyframes blink-anim {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+@keyframes floating-anim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.hide {
+    display: none !important;
+}

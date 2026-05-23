@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIO-SEARCH // Digital Library Book & Novel Search</title>
+    <meta name="description" content="Simple and elegant university library book and novel search database project with dynamic filtering, book synopses, personal bookmarks, and interactive chapter e-reader pages.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Warm Library Lamp Glow -->
+    <div class="library-lamp-glow"></div>
+    
+    <div class="dashboard-wrapper">
+        <!-- HEADER -->
+        <header class="main-header glass-card" id="main-header">
+            <div class="logo-area">
+                <div class="logo-icon-wrap">
+                    <i data-lucide="library" class="neon-icon-cyan logo-icon"></i>
+                </div>
+                <div>
+                    <h1>BIBLIO<span class="neon-text-cyan">.SEARCH</span></h1>
+                    <p class="subtitle">Digital Library Database & Novel Locator</p>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="h-stat-item">
+                    <span class="label"><i data-lucide="archive" class="stat-icon text-cyan"></i> Library Catalog</span>
+                    <span class="value text-success glow-green"><span class="pulse-dot"></span> SECURE SHELF</span>
+                </div>
+                <div class="h-stat-item">
+                    <span class="label"><i data-lucide="book-open" class="stat-icon text-purple"></i> Digital Database</span>
+                    <span class="value text-info glow-cyan">18 NOVELS & BOOKS</span>
+                </div>
+                <div class="h-stat-item">
+                    <span class="label"><i data-lucide="award" class="stat-icon text-amber"></i> Academic Level</span>
+                    <span class="value mono text-amber">GOLD STANDARD</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: BOOK CATALOG SEARCH -->
+            <section class="control-panel glass-card" id="control-panel">
+                <div class="panel-header">
+                    <i data-lucide="search" class="panel-icon text-cyan"></i>
+                    <h2>Search Library</h2>
+                </div>
+                
+                <!-- Search Inputs -->
+                <div class="search-input-wrap">
+                    <input type="text" id="kiosk-search-input" placeholder="Search by title, author, genre or keyword..." autocomplete="off">
+                    <i data-lucide="search" class="search-box-icon"></i>
+                </div>
+
+                <!-- Genre Filters -->
+                <div class="category-filters-row">
+                    <button class="filter-btn active" data-subject="all">All</button>
+                    <button class="filter-btn" data-subject="Sci-Fi">Sci-Fi</button>
+                    <button class="filter-btn" data-subject="Classics">Classics</button>
+                    <button class="filter-btn" data-subject="Technology">Tech</button>
+                    <button class="filter-btn" data-subject="Biography">Biog</button>
+                </div>
+
+                <!-- Dynamic Catalog List -->
+                <div class="catalog-list-wrapper">
+                    <h3>Available Novels & Books</h3>
+                    <div class="catalog-list" id="catalog-list">
+                        <!-- Generated dynamically by JS -->
+                    </div>
+                </div>
+                
+                <!-- Saved Bookshelf Favorites Section -->
+                <div class="bookshelf-favorites-section">
+                    <div class="bookshelf-header">
+                        <i data-lucide="bookmark" class="tiny-icon text-purple"></i>
+                        <h3>My Saved Bookshelf</h3>
+                    </div>
+                    <div class="favorites-list" id="favorites-list">
+                        <div class="empty-bookshelf-msg">
+                            <p>No bookmarked books yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: DIGITAL ACCESS e-READER & DETAILS (Taking entire right layout) -->
+            <section class="scanner-analytics glass-card" id="digital-access-panel">
+                <div class="panel-header">
+                    <i data-lucide="book-open" class="panel-icon text-purple"></i>
+                    <h2>Digital Resource Access</h2>
+                </div>
+
+                <!-- Default Msg No Selection -->
+                <div class="no-selection-msg" id="no-selection-msg">
+                    <i data-lucide="bookmark" class="large-icon text-muted"></i>
+                    <h3>Select a Novel or Book</h3>
+                    <p>Search or browse the catalog on the left, then click on any book to instantly access its full summary, chapters, bookmark notes, and community reviews.</p>
+                </div>
+
+                <!-- Active Resource Content Container -->
+                <div class="book-info-body hide" id="book-info-body">
+                    
+                    <!-- Cover synopsis row -->
+                    <div class="book-card-header glass-card-nested">
+                        <div class="book-cover-mock" id="details-cover-mock">
+                            <span id="cover-text">COVER</span>
+                        </div>
+                        <div class="book-main-details">
+                            <div class="title-subject-line">
+                                <span class="subject-badge" id="details-genre">SCI-FI</span>
+                                <h3 id="details-title">Dune</h3>
+                            </div>
+                            <p class="details-author">By <span id="details-author">Frank Herbert</span></p>
+                            
+                            <!-- Metadata badges -->
+                            <div class="details-meta-grid">
+                                <div class="meta-cell">
+                                    <span class="label">Pages</span>
+                                    <span class="value" id="details-pages">600</span>
+                                </div>
+                                <div class="meta-cell">
+                                    <span class="label">Year</span>
+                                    <span class="value" id="details-year">1965</span>
+                                </div>
+                                <div class="meta-cell">
+                                    <span class="label">Rating</span>
+                                    <span class="value text-amber" id="details-rating">★ 4.8</span>
+                                </div>
+                                <div class="meta-cell">
+                                    <span class="label">Availability</span>
+                                    <span class="value text-success" id="details-status">ONLINE ACCESS</span>
+                                </div>
+                            </div>
+                            
+                            <p class="details-synopsis" id="details-synopsis">Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, who would become the mysterious man known as Muad'Dib.</p>
+                            
+                            <button class="bookmark-btn" id="bookmark-btn">
+                                <i data-lucide="bookmark"></i> <span>Bookmark to Bookshelf</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Digital E-Reader Pane -->
+                    <div class="ereader-group">
+                        <div class="ereader-header">
+                            <div class="flex-align">
+                                <i data-lucide="scroll" class="ereader-icon text-cyan"></i>
+                                <h3>Interactive Digital Reader</h3>
+                            </div>
+                            <!-- Chapter Selection Dropdown -->
+                            <div class="chapter-select-wrap">
+                                <label for="chapter-selector">Chapter:</label>
+                                <select id="chapter-selector">
+                                    <option value="1">Chapter 1</option>
+                                    <option value="2">Chapter 2</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Reader view -->
+                        <div class="reader-pane" id="reader-pane">
+                            <!-- Readable chapter mock text here -->
+                        </div>
+                    </div>
+
+                    <!-- Reviews & Comments Section -->
+                    <div class="reviews-group">
+                        <h3>Community Reviews</h3>
+                        
+                        <!-- Write review card -->
+                        <div class="write-review-card glass-card-nested">
+                            <div class="review-inputs-row">
+                                <div class="rating-picker">
+                                    <span>My Rating:</span>
+                                    <div class="star-rating-buttons" id="star-picker">
+                                        <span class="star-pick" data-rating="1">★</span>
+                                        <span class="star-pick" data-rating="2">★</span>
+                                        <span class="star-pick" data-rating="3">★</span>
+                                        <span class="star-pick" data-rating="4">★</span>
+                                        <span class="star-pick" data-rating="5">★</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-text-row">
+                                <input type="text" id="review-comment-input" placeholder="Write your review or notes here..." autocomplete="off">
+                                <button class="action-btn btn-secondary" id="submit-review-btn">
+                                    <i data-lucide="send"></i> Post
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- User reviews list -->
+                        <div class="reviews-list" id="reviews-list">
+                            <!-- Generated dynamically by JS -->
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>BIBLIO-SEARCH // Digital Library Book & Novel Search &copy; 2026. Built as a simple college mini-project.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
